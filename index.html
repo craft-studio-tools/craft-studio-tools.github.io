@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Craft Studio Tools — Offline Costing Calculators &amp; Printable Batch Systems</title>
+  <meta name="description" content="B2B offline-first costing calculators, formulation engines, and printable US Letter production binders for candle makers and small-batch craft studios.">
+  <link rel="canonical" href="https://craft-studio-tools.github.io/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231F2421'/%3E%3Crect x='4' y='4' width='24' height='24' fill='none' stroke='%23B86B35' stroke-width='2'/%3E%3Crect x='11' y='11' width='10' height='12' fill='%23B86B35'/%3E%3Cpath d='M16 5c1.5 2 1.5 4 0 5-1.5-1-1.5-3 0-5z' fill='%23F7F5F0'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FCFBF8;
+      --surface-alt: #EFECE4;
+      --ink: #1F2421;
+      --ink-muted: #545B56;
+      --accent: #B86B35;
+      --accent-hover: #9F5A2B;
+      --accent-soft: #F3E7DD;
+      --sage: #4A6356;
+      --sage-hover: #3B5045;
+      --sage-soft: #E6ECE8;
+      --border: #DCD7CD;
+      --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Georgia', 'Times New Roman', serif;
+      --font-mono: 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(220, 215, 205, 0.42) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(220, 215, 205, 0.42) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 245, 240, 0.95);
+      backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--ink);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 0;
+    }
+    .brand {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .brand-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      padding: 11px 18px;
+      border: 1.5px solid var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .btn-sage {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+    .btn-sage:hover {
+      background: var(--sage-hover);
+      border-color: var(--sage-hover);
+    }
+    .btn-dark {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+    .btn-dark:hover {
+      background: #2E3531;
+      border-color: #2E3531;
+    }
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 11px;
+    }
+    .btn-lg {
+      padding: 13px 22px;
+      font-size: 12.5px;
+    }
+
+    /* Section Spacing & Headers */
+    .section {
+      padding: 56px 0;
+    }
+    .section-tight {
+      padding: 40px 0 52px;
+    }
+    .section-divider {
+      border-top: 1px solid var(--border);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 14px;
+      margin-bottom: 28px;
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .kicker-sage { color: var(--sage); }
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    h2 { font-size: 30px; }
+    .spec-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Hero Section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .hero-title {
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 16px;
+    }
+    .hero-lead {
+      font-size: 16.5px;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+      max-width: 58ch;
+    }
+    .spec-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .spec-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot-accent {
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .dot-sage {
+      width: 7px;
+      height: 7px;
+      background: var(--sage);
+      display: inline-block;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+    .hm-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+    }
+    .hm-val {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .hm-lbl {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Live Mini-Calculator Instrument Card */
+    .lab-card {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      box-shadow: 6px 6px 0 rgba(31, 36, 33, 0.08);
+    }
+    .lab-card-head {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 11px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .lab-card-title {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .live-badge {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 9.5px;
+      padding: 2px 6px;
+      letter-spacing: 0.08em;
+    }
+    .unit-toggle {
+      display: inline-flex;
+      border: 1px solid rgba(247, 245, 240, 0.45);
+    }
+    .unit-btn {
+      border: none;
+      background: transparent;
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      cursor: pointer;
+    }
+    .unit-btn + .unit-btn {
+      border-left: 1px solid rgba(247, 245, 240, 0.45);
+    }
+    .unit-btn.active {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .lab-card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .calc-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .field-unit {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0 5px;
+    }
+    .input-box {
+      display: flex;
+      align-items: stretch;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .input-box:focus-within {
+      border-color: var(--accent);
+      background: #FFFFFF;
+    }
+    .input-box input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 7px 9px;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      outline: none;
+    }
+    .input-affix {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      border-left: 1px solid var(--border);
+      user-select: none;
+    }
+    .input-affix.left {
+      border-left: none;
+      border-right: 1px solid var(--border);
+    }
+    .fl-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .fl-row .input-box { flex: 1; }
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 10px;
+      cursor: pointer;
+    }
+    .chip-btn.active, .chip-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .calc-outputs {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .calc-out-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+    }
+    .kpi-box.dark {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+    .kpi-box.sage {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+    }
+    .kpi-lbl {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .kpi-box.dark .kpi-lbl { color: var(--border); }
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+    .kpi-box.dark .kpi-val { color: #FFFFFF; }
+    .kpi-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--sage);
+      margin-top: 1px;
+    }
+    .kpi-box.dark .kpi-sub { color: #E3A77A; }
+    .formula-bar {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 7px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .calc-footer-cta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      padding: 9px 12px;
+      font-size: 12px;
+    }
+    .calc-footer-cta a {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .calc-footer-cta a:hover { text-decoration: underline; }
+
+    /* Product Showcase Card (#candle-maker-kit) */
+    .product-panel {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+    }
+    .product-visual {
+      padding: 22px;
+      background: var(--surface-alt);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero-img-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px;
+    }
+    .hero-img-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .preview-thumb {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .preview-thumb img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      border: 1px solid var(--surface-alt);
+    }
+    .preview-thumb span {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .product-info {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .price-block {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 12px 15px;
+    }
+    .price-amount {
+      font-family: var(--font-mono);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .price-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--sage);
+      font-weight: 700;
+      text-align: right;
+    }
+    .deliverable-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .deliverable-list li {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 10px 12px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .deliv-idx {
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .deliv-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .deliv-desc {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .binder-contents {
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+    }
+    .binder-contents-title {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+    .binder-pages-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+    }
+    .buy-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .buy-note {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* Full Calculator Deep Dive Strip */
+    .calc-showcase {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .calc-showcase img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+    }
+    .feature-checklist {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 14px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    .feature-checklist li {
+      display: flex;
+      gap: 7px;
+      align-items: flex-start;
+    }
+    .check-mark {
+      color: var(--sage);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    /* Lead Magnet Section (#candle-cheat-sheet) */
+    .lead-card {
+      background: var(--surface);
+      border: 2px solid var(--sage);
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+    .lead-preview {
+      background: var(--sage-soft);
+      border-right: 1px solid var(--sage);
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lead-preview img {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      border: 1px solid var(--ink);
+      box-shadow: 5px 5px 0 rgba(31, 36, 33, 0.12);
+    }
+    .lead-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+    .free-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--sage);
+      color: #FFFFFF;
+      padding: 4px 10px;
+    }
+    .module-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .module-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+    }
+    .module-box strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .module-box span {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Industry Verticals */
+    .verticals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .vertical-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .vertical-card.active {
+      border: 2px solid var(--ink);
+    }
+    .v-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .v-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 2px 7px;
+    }
+    .v-status {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+    }
+    .v-status.live {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 2px solid var(--ink);
+      background: var(--surface-alt);
+      padding: 26px 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .product-panel,
+      .calc-showcase,
+      .lead-card,
+      .verticals-grid {
+        grid-template-columns: 1fr;
+      }
+      .product-visual { border-right: none; border-bottom: 1px solid var(--border); }
+      .lead-preview { border-right: none; border-bottom: 1px solid var(--sage); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .hero-metrics,
+      .calc-grid-2,
+      .kpi-grid,
+      .preview-grid,
+      .binder-pages-grid,
+      .feature-checklist,
+      .module-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-kicker">B2B Workshop Systems // Artisan Lab</span>
+        <span class="brand-name">Craft Studio Tools</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#hero-calculator">Live Calculator</a>
+        <a href="#candle-maker-kit">Candle Maker Kit</a>
+        <a href="#candle-cheat-sheet">Free Cheat Sheet</a>
+        <a href="#verticals">Verticals</a>
+      </nav>
+      <a href="https://www.creem.io/payment/prod_3uL0xH2DLSrUYDdO9vOql1" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
+        Get Kit &mdash; $24.99
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO + LIVE MINI-CALCULATOR -->
+  <main id="top">
+    <section class="section-tight">
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker">01-Makers-Craft &middot; Product ID 01-MC-CMK</div>
+          <h1 class="hero-title">Precision Batch Costing &amp; Printable Studio Systems for Makers.</h1>
+          <p class="hero-lead">
+            Offline-first HTML5 formulation calculators and US Letter production binders engineered for small-batch candle studios. Calculate exact wax-to-fragrance splits, true landed COGS, wholesale margins, and break-even units with zero subscriptions.
+          </p>
+
+          <div class="spec-strip">
+            <span class="spec-pill"><i class="dot-accent"></i> 100% Offline HTML5</span>
+            <span class="spec-pill"><i class="dot-sage"></i> Grams (g) &amp; Ounces (oz)</span>
+            <span class="spec-pill"><i class="dot-accent"></i> 10-Page US Letter PDF</span>
+            <span class="spec-pill"><i class="dot-sage"></i> Instant Commercial License</span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="https://www.creem.io/payment/prod_3uL0xH2DLSrUYDdO9vOql1" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
+              Buy Candle Maker Kit &mdash; $24.99
+            </a>
+            <a href="#candle-cheat-sheet" class="btn btn-lg">
+              Free Bench Cheat Sheet
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="hm-item">
+              <div class="hm-val">0 ms Cloud</div>
+              <div class="hm-lbl">Runs locally in any browser via file://</div>
+            </div>
+            <div class="hm-item">
+              <div class="hm-val">10 Templates</div>
+              <div class="hm-lbl">Batch logs, burn tests, CLP &amp; costing</div>
+            </div>
+            <div class="hm-item">
+              <div class="hm-val">$24.99 Once</div>
+              <div class="hm-lbl">Lifetime studio kit &mdash; no SaaS fees</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE MINI-CALCULATOR -->
+        <aside class="lab-card" id="hero-calculator" aria-label="Live Candle Batch Mini-Calculator">
+          <div class="lab-card-head">
+            <div class="lab-card-title">
+              <span class="live-badge">LIVE</span>
+              <span>Batch &amp; Margin Mini-Calculator</span>
+            </div>
+            <div class="unit-toggle" role="group" aria-label="Unit System">
+              <button type="button" class="unit-btn active" id="miniUnitG" data-unit="g">GRAMS (g)</button>
+              <button type="button" class="unit-btn" id="miniUnitOz" data-unit="oz">OUNCES (oz)</button>
+            </div>
+          </div>
+
+          <div class="lab-card-body">
+            <div class="calc-grid-2">
+              <div class="field">
+                <label for="miniQty">Batch Quantity <span class="field-unit">UNITS</span></label>
+                <div class="input-box">
+                  <input type="number" id="miniQty" min="1" step="1" value="24">
+                  <span class="input-affix">pcs</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="miniFill">Fill Weight / Candle <span class="field-unit" id="miniFillUnitPill">g</span></label>
+                <div class="input-box">
+                  <input type="number" id="miniFill" min="1" step="0.1" value="227">
+                  <span class="input-affix" id="miniFillUnitAffix">g</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="miniLoad">
+                <span>Fragrance Load % <em>(% on Wax Weight)</em></span>
+                <span class="field-unit">%</span>
+              </label>
+              <div class="fl-row">
+                <div class="input-box">
+                  <input type="number" id="miniLoad" min="0" max="20" step="0.5" value="8">
+                  <span class="input-affix">%</span>
+                </div>
+                <button type="button" class="chip-btn" data-fl="6">6%</button>
+                <button type="button" class="chip-btn active" data-fl="8">8%</button>
+                <button type="button" class="chip-btn" data-fl="10">10%</button>
+              </div>
+            </div>
+
+            <div class="calc-grid-2">
+              <div class="field">
+                <label for="miniCogs">Est. Landed COGS / Unit <span class="field-unit">USD</span></label>
+                <div class="input-box">
+                  <span class="input-affix left">$</span>
+                  <input type="number" id="miniCogs" min="0" step="0.01" value="7.38">
+                </div>
+              </div>
+              <div class="field">
+                <label for="miniRetail">Target Retail Price <span class="field-unit">USD</span></label>
+                <div class="input-box">
+                  <span class="input-affix left">$</span>
+                  <input type="number" id="miniRetail" min="0" step="0.01" value="29.50">
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-outputs">
+              <div class="calc-out-head">
+                <span>Per-Candle &amp; Full Batch Readout</span>
+                <span id="miniBatchSummary">24 CANDLES &middot; 8.0% FO</span>
+              </div>
+
+              <div class="kpi-grid">
+                <div class="kpi-box">
+                  <div class="kpi-lbl">Pure Wax (1 Candle)</div>
+                  <div class="kpi-val" id="miniWaxUnit">210.2 g</div>
+                  <div class="kpi-sub" id="miniWaxUnitAlt">7.41 oz</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-lbl">Fragrance Oil (1 Candle)</div>
+                  <div class="kpi-val" id="miniFoUnit">16.8 g</div>
+                  <div class="kpi-sub" id="miniFoUnitAlt">0.59 oz</div>
+                </div>
+                <div class="kpi-box dark">
+                  <div class="kpi-lbl">Total Batch Wax</div>
+                  <div class="kpi-val" id="miniWaxBatch">5,044.4 g</div>
+                  <div class="kpi-sub" id="miniWaxBatchAlt">5.044 kg / 11.12 lb</div>
+                </div>
+                <div class="kpi-box dark">
+                  <div class="kpi-lbl">Total Batch Fragrance</div>
+                  <div class="kpi-val" id="miniFoBatch">403.6 g</div>
+                  <div class="kpi-sub" id="miniFoBatchAlt">14.24 oz / 0.89 lb</div>
+                </div>
+                <div class="kpi-box sage">
+                  <div class="kpi-lbl">Batch Gross Profit (D2C)</div>
+                  <div class="kpi-val" id="miniBatchProfit">$530.88</div>
+                  <div class="kpi-sub" id="miniUnitProfit">$22.12 / candle</div>
+                </div>
+                <div class="kpi-box sage">
+                  <div class="kpi-lbl">Retail Gross Margin</div>
+                  <div class="kpi-val" id="miniMargin">75.0%</div>
+                  <div class="kpi-sub" id="miniBreakEven">Break-even: 6 candles</div>
+                </div>
+              </div>
+
+              <div class="formula-bar">
+                <span>Formula: Wax = Fill &divide; (1 + Load%)</span>
+                <span>FO = Fill &minus; Wax</span>
+              </div>
+            </div>
+
+            <div class="calc-footer-cta">
+              <span>Need 6-line COGS, Wholesale Tiers &amp; Print Cards?</span>
+              <a href="#candle-maker-kit">See Full Kit &rarr;</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PRODUCT #1: CANDLE MAKER KIT ($24.99) -->
+    <section class="section section-divider" id="candle-maker-kit">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Flagship Release // Product ID 01-MC-CMK</div>
+            <h2>Candle Maker Costing &amp; Batch Kit</h2>
+          </div>
+          <span class="spec-tag">HTML5 Calculator + 10-Page US Letter PDF Binder</span>
+        </div>
+
+        <article class="product-panel">
+          <div class="product-visual">
+            <div class="hero-img-frame">
+              <img src="images/product-hero-cover.png" alt="Candle Maker Costing & Batch Kit — Interactive Calculator and 10-Page Printable Batch Binder">
+            </div>
+            <div class="preview-grid">
+              <div class="preview-thumb">
+                <img src="images/binder-page-1-cover.png" alt="Batch Binder Cover Page">
+                <span>01 Cover</span>
+              </div>
+              <div class="preview-thumb">
+                <img src="images/binder-page-3-batch-log.png" alt="Production Batch Log Page">
+                <span>03 Batch Log</span>
+              </div>
+              <div class="preview-thumb">
+                <img src="images/binder-page-4-burn-test.png" alt="Wick and Burn Test Tracker">
+                <span>04 Burn Test</span>
+              </div>
+              <div class="preview-thumb">
+                <img src="images/binder-page-7-pricing-matrix.png" alt="Wholesale and Retail Pricing Matrix">
+                <span>07 Pricing</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-info">
+            <div>
+              <div class="price-block">
+                <div>
+                  <div class="kicker" style="margin-bottom:2px;">Complete Studio Bundle</div>
+                  <div class="price-amount">$24.99</div>
+                </div>
+                <div class="price-meta">
+                  ONE-TIME PURCHASE<br>
+                  COMMERCIAL STUDIO LICENSE<br>
+                  INSTANT ZIP DOWNLOAD
+                </div>
+              </div>
+
+              <ul class="deliverable-list" style="margin-top:16px;">
+                <li>
+                  <span class="deliv-idx">01</span>
+                  <div>
+                    <div class="deliv-title">Candle-Costing-Batch-Calculator.html</div>
+                    <div class="deliv-desc">Single-file offline web app: g/oz switcher, thermal profiles (Soy 464, Coconut Apricot, Beeswax, Paraffin), 6-line landed COGS, wholesale/retail pricing modes, break-even units, <code>localStorage</code> save, and 1-click printable Batch Recipe Card.</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="deliv-idx">02</span>
+                  <div>
+                    <div class="deliv-title">The-Complete-Candle-Maker-Batch-Binder.pdf</div>
+                    <div class="deliv-desc">10-page US Letter (8.5&times;11&Prime;) studio production ledger designed for pouring benches, clipboards, and 3-ring binders.</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="deliv-idx">03</span>
+                  <div>
+                    <div class="deliv-title">README-Quick-Start.txt</div>
+                    <div class="deliv-desc">Clear offline launch instructions and US Letter / A4 print scaling settings for any workshop computer.</div>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="binder-contents" style="margin-top:14px;">
+                <div class="binder-contents-title">Included 10-Page Printable Binder Modules</div>
+                <div class="binder-pages-grid">
+                  <span>01. Studio Cover Sheet</span>
+                  <span>06. Vessel &amp; Packaging Cost Sheet</span>
+                  <span>02. Master Scent &amp; Formula Sheet</span>
+                  <span>07. Wholesale &amp; Retail Pricing Matrix</span>
+                  <span>03. Production Batch Lot Log</span>
+                  <span>08. Market &amp; Online Order Tracker</span>
+                  <span>04. Wick &amp; Burn Test Tracker</span>
+                  <span>09. Monthly Production &amp; Cure Calendar</span>
+                  <span>05. Fragrance Oil &amp; Wax Inventory</span>
+                  <span>10. Pre-Sale Safety &amp; CLP Checklist</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="buy-box">
+              <a href="https://www.creem.io/payment/prod_3uL0xH2DLSrUYDdO9vOql1" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
+                Buy Candle Maker Kit Now &mdash; $24.99
+              </a>
+              <div class="buy-note">
+                Secure checkout via Creem &middot; Instant ZIP delivery &middot; Zero recurring fees
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- FULL CALCULATOR OVERVIEW -->
+        <div class="calc-showcase">
+          <div>
+            <img src="images/calculator-preview.png" alt="Full 3-Panel Offline Candle Costing & Batch Calculator Interface">
+          </div>
+          <div>
+            <div class="kicker kicker-sage">Inside Deliverable 01 // Full Offline Engine</div>
+            <h3 style="font-size:24px; margin-bottom:8px;">3-Panel Formulation, Landed COGS &amp; Pricing Dashboard</h3>
+            <p style="color:var(--ink-muted); font-size:14px;">
+              Built to run directly from your desktop with zero internet connection. Switch between Metric (g/kg) and Imperial (oz/lb) with automatic dimensional price conversion, track component cost shares visually, and print clean bench recipe cards.
+            </p>
+            <ul class="feature-checklist">
+              <li><span class="check-mark">&#10003;</span> Wax + FO % math per candle &amp; batch</li>
+              <li><span class="check-mark">&#10003;</span> 6-component COGS breakdown bar</li>
+              <li><span class="check-mark">&#10003;</span> Markup % &amp; Target Retail modes</li>
+              <li><span class="check-mark">&#10003;</span> Wholesale &amp; D2C Break-Even units</li>
+              <li><span class="check-mark">&#10003;</span> USD / EUR / GBP currency support</li>
+              <li><span class="check-mark">&#10003;</span> Dedicated @media print recipe card</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FREE LEAD MAGNET (#candle-cheat-sheet) -->
+    <section class="section section-divider" id="candle-cheat-sheet">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker kicker-sage">Free Workshop Reference // Doc ID 01-MC-CMK-FREE</div>
+            <h2>Candle Wax &amp; Fragrance Reference Cheat Sheet</h2>
+          </div>
+          <span class="spec-tag">Free 1-Page US Letter PDF &middot; No Sign-Up Required</span>
+        </div>
+
+        <article class="lead-card">
+          <div class="lead-preview">
+            <img src="images/cheat-sheet-preview.png" alt="Candle Wax and Fragrance Reference Cheat Sheet 1-Page PDF Preview">
+          </div>
+          <div class="lead-body">
+            <span class="free-badge">Free Bench Download &middot; $0.00</span>
+            <h3 style="font-size:28px;">Print &amp; Pin Above Your Pouring Station.</h3>
+            <p style="color:var(--ink-muted);">
+              A condensed single-page workshop reference sheet engineered for daily pouring accuracy. Verify melt/add/pour thermal curves, convert fragrance loads in grams or ounces, check standard wick series, and audit CLP &amp; ASTM safety labels before every release.
+            </p>
+
+            <div class="module-grid">
+              <div class="module-box">
+                <strong>01 // THERMAL CURVES</strong>
+                <span>Melt, FO add &amp; pour temps for Soy 464, Coconut Apricot, Beeswax &amp; Paraffin.</span>
+              </div>
+              <div class="module-box">
+                <strong>02 // FRAGRANCE LOAD TABLE</strong>
+                <span>Pre-calculated 6%, 8%, 10% wax + FO splits from 4 oz tins up to 1 kg bases.</span>
+              </div>
+              <div class="module-box">
+                <strong>03 // WICK &amp; BURN RULES</strong>
+                <span>CD/Stabilo &amp; ECO wick sizing by vessel ID plus 1h/2h/4h melt-pool benchmarks.</span>
+              </div>
+              <div class="module-box">
+                <strong>04 // CLP &amp; ASTM CHECKLIST</strong>
+                <span>Pre-sale warning label audit for lot traceability, allergens &amp; fire safety icons.</span>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:4px;">
+              <a href="Candle-Wax-Fragrance-Cheat-Sheet.pdf" class="btn btn-sage btn-lg" download>
+                Download Free Cheat Sheet (PDF)
+              </a>
+              <a href="Candle-Wax-Fragrance-Cheat-Sheet.pdf" class="btn btn-lg" target="_blank" rel="noopener noreferrer">
+                Open PDF in Browser
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ECOSYSTEM VERTICALS -->
+    <section class="section section-divider" id="verticals">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Craft Studio Tools Architecture</div>
+            <h2>Three Dedicated Industry Verticals</h2>
+          </div>
+          <span class="spec-tag">Engineering-Craft Design Standard</span>
+        </div>
+
+        <div class="verticals-grid">
+          <div class="vertical-card active">
+            <div>
+              <div class="v-top">
+                <span class="v-code">01-MAKERS-CRAFT</span>
+                <span class="v-status live">Active &middot; Product #1 Live</span>
+              </div>
+              <h3 style="font-size:20px; margin-bottom:6px;">Small-Batch Makers &amp; Studios</h3>
+              <p style="font-size:13.5px; color:var(--ink-muted);">
+                Candle workshops, apothecary studios, cold-process soap makers, and ceramicists needing exact batch formulation, landed COGS, and traceability logs.
+              </p>
+            </div>
+            <a href="#candle-maker-kit" class="btn btn-dark btn-sm">Explore Candle Maker Kit</a>
+          </div>
+
+          <div class="vertical-card">
+            <div>
+              <div class="v-top">
+                <span class="v-code">02-SERVICE-PROS</span>
+                <span class="v-status">Planned</span>
+              </div>
+              <h3 style="font-size:20px; margin-bottom:6px;">Independent Service Studios</h3>
+              <p style="font-size:13.5px; color:var(--ink-muted);">
+                Mobile technicians, detailing bays, salons, and grooming studios requiring flat-rate job calculators, chemical dilution sheets, and client intake binders.
+              </p>
+            </div>
+            <span class="spec-tag" style="align-self:flex-start;">Roadmap Queue</span>
+          </div>
+
+          <div class="vertical-card">
+            <div>
+              <div class="v-top">
+                <span class="v-code">03-TRADE-PROPERTY</span>
+                <span class="v-status">Planned</span>
+              </div>
+              <h3 style="font-size:20px; margin-bottom:6px;">Skilled Trades &amp; Estimators</h3>
+              <p style="font-size:13.5px; color:var(--ink-muted);">
+                Field estimators, property maintenance operators, and specialty contractors needing offline material takeoffs, labor margin estimators, and inspection checklists.
+              </p>
+            </div>
+            <span class="spec-tag" style="align-self:flex-start;">Roadmap Queue</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>CRAFT STUDIO TOOLS // OFFLINE MICRO-TOOLS &amp; PRODUCTION BINDERS</span>
+      <span>https://craft-studio-tools.github.io/ &middot; EDITION 01-A</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var OZ_IN_G = 28.349523125;
+      var LB_IN_G = 453.59237;
+      var unit = 'g';
+
+      var $ = function (id) { return document.getElementById(id); };
+
+      function posNum(val, fallback) {
+        var n = parseFloat(val);
+        return Number.isFinite(n) && n >= 0 ? n : fallback;
+      }
+
+      function fmtNum(v, dec) {
+        return v.toLocaleString('en-US', {
+          minimumFractionDigits: dec,
+          maximumFractionDigits: dec
+        });
+      }
+
+      function fmtMoney(v) {
+        var sign = v < 0 ? '-' : '';
+        return sign + '$' + Math.abs(v).toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function updateCalc() {
+        var qty = Math.max(1, Math.round(posNum($('miniQty').value, 1)));
+        var fillInput = posNum($('miniFill').value, 0);
+        var loadPct = Math.min(30, posNum($('miniLoad').value, 0));
+        var cogsUnit = posNum($('miniCogs').value, 0);
+        var retailUnit = posNum($('miniRetail').value, 0);
+
+        var fillG = unit === 'g' ? fillInput : fillInput * OZ_IN_G;
+        var flRatio = loadPct / 100;
+        var waxG1 = fillG / (1 + flRatio);
+        var foG1 = fillG - waxG1;
+
+        var waxGBatch = waxG1 * qty;
+        var foGBatch = foG1 * qty;
+
+        var dispDiv = unit === 'g' ? 1 : OZ_IN_G;
+        var altDiv = unit === 'g' ? OZ_IN_G : 1;
+        var uStr = unit;
+        var altStr = unit === 'g' ? 'oz' : 'g';
+
+        var wax1Disp = waxG1 / dispDiv;
+        var fo1Disp = foG1 / dispDiv;
+        var wax1Alt = waxG1 / altDiv;
+        var fo1Alt = foG1 / altDiv;
+
+        var waxBDisp = waxGBatch / dispDiv;
+        var foBDisp = foGBatch / dispDiv;
+
+        $('miniBatchSummary').textContent = qty + ' CANDLES \u00B7 ' + fmtNum(loadPct, 1) + '% FO';
+
+        $('miniWaxUnit').textContent = fmtNum(wax1Disp, uStr === 'g' ? 1 : 2) + ' ' + uStr;
+        $('miniWaxUnitAlt').textContent = fmtNum(wax1Alt, altStr === 'g' ? 1 : 2) + ' ' + altStr;
+
+        $('miniFoUnit').textContent = fmtNum(fo1Disp, uStr === 'g' ? 1 : 2) + ' ' + uStr;
+        $('miniFoUnitAlt').textContent = fmtNum(fo1Alt, altStr === 'g' ? 1 : 2) + ' ' + altStr;
+
+        $('miniWaxBatch').textContent = fmtNum(waxBDisp, uStr === 'g' ? 1 : 2) + ' ' + uStr;
+        $('miniWaxBatchAlt').textContent = unit === 'g'
+          ? fmtNum(waxGBatch / 1000, 3) + ' kg / ' + fmtNum(waxGBatch / LB_IN_G, 2) + ' lb'
+          : fmtNum(waxGBatch / LB_IN_G, 2) + ' lb / ' + fmtNum(waxGBatch / 1000, 3) + ' kg';
+
+        $('miniFoBatch').textContent = fmtNum(foBDisp, uStr === 'g' ? 1 : 2) + ' ' + uStr;
+        $('miniFoBatchAlt').textContent = unit === 'g'
+          ? fmtNum(foGBatch / OZ_IN_G, 2) + ' oz / ' + fmtNum(foGBatch / LB_IN_G, 2) + ' lb'
+          : fmtNum(foGBatch, 1) + ' g / ' + fmtNum(foGBatch / LB_IN_G, 2) + ' lb';
+
+        var unitProfit = retailUnit - cogsUnit;
+        var batchOutlay = cogsUnit * qty;
+        var batchProfit = (retailUnit * qty) - batchOutlay;
+        var marginPct = retailUnit > 0 ? (unitProfit / retailUnit) * 100 : 0;
+        var breakEven = retailUnit > 0 ? Math.ceil(batchOutlay / retailUnit) : Infinity;
+
+        $('miniBatchProfit').textContent = fmtMoney(batchProfit);
+        $('miniUnitProfit').textContent = fmtMoney(unitProfit) + ' / candle';
+        $('miniMargin').textContent = fmtNum(marginPct, 1) + '%';
+        $('miniBreakEven').textContent = Number.isFinite(breakEven)
+          ? 'Break-even: ' + breakEven + ' candle' + (breakEven === 1 ? '' : 's')
+          : 'Break-even: N/A';
+
+        document.querySelectorAll('.chip-btn').forEach(function (btn) {
+          btn.classList.toggle('active', parseFloat(btn.dataset.fl) === loadPct);
+        });
+      }
+
+      function setUnit(nextUnit) {
+        if (nextUnit === unit) return;
+        var curFill = posNum($('miniFill').value, 227);
+        if (nextUnit === 'oz') {
+          $('miniFill').value = (curFill / OZ_IN_G).toFixed(2);
+        } else {
+          $('miniFill').value = (curFill * OZ_IN_G).toFixed(1);
+        }
+        unit = nextUnit;
+        $('miniUnitG').classList.toggle('active', unit === 'g');
+        $('miniUnitOz').classList.toggle('active', unit === 'oz');
+        $('miniFillUnitPill').textContent = unit;
+        $('miniFillUnitAffix').textContent = unit;
+        updateCalc();
+      }
+
+      $('miniUnitG').addEventListener('click', function () { setUnit('g'); });
+      $('miniUnitOz').addEventListener('click', function () { setUnit('oz'); });
+
+      ['miniQty', 'miniFill', 'miniLoad', 'miniCogs', 'miniRetail'].forEach(function (id) {
+        $(id).addEventListener('input', updateCalc);
+      });
+
+      document.querySelectorAll('.chip-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          $('miniLoad').value = btn.dataset.fl;
+          updateCalc();
+        });
+      });
+
+      updateCalc();
+    })();
+  </script>
+</body>
+</html>
