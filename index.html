@@ -818,21 +818,166 @@
       color: var(--sage);
     }
 
+    section[id],
+    aside[id],
+    footer[id] {
+      scroll-margin-top: 78px;
+    }
+
     /* Footer */
     .site-footer {
       border-top: 2px solid var(--ink);
       background: var(--surface-alt);
-      padding: 26px 0;
+      padding: 44px 0 24px;
+      color: var(--ink);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 1.15fr;
+      gap: 22px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-col {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .footer-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .footer-kicker.sage { color: var(--sage); }
+    .footer-kicker.muted { color: var(--ink-muted); }
+    .footer-brand-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .footer-text {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .footer-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .footer-spec-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .support-email-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--bg);
+      border: 1.5px solid var(--ink);
+      padding: 9px 11px;
+    }
+    .support-email-link {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .support-email-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .copy-email-btn {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 6px 10px;
+      border: 1px solid var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .copy-email-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .copy-email-btn.copied {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+    .support-sla {
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--ink-muted);
+      font-weight: 700;
+      color: var(--sage);
+      background: var(--sage-soft);
+      border: 1px solid var(--sage);
+      padding: 7px 10px;
     }
-    .footer-inner {
+    .policy-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .policy-list li {
+      border-left: 2px solid var(--accent);
+      padding-left: 10px;
+    }
+    .policy-list li.policy-sage {
+      border-left-color: var(--sage);
+    }
+    .policy-title {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .policy-desc {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+    .footer-bottom {
+      padding-top: 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
     }
 
     /* Responsive */
@@ -841,7 +986,8 @@
       .product-panel,
       .calc-showcase,
       .lead-card,
-      .verticals-grid {
+      .verticals-grid,
+      .footer-grid {
         grid-template-columns: 1fr;
       }
       .product-visual { border-right: none; border-bottom: 1px solid var(--border); }
@@ -875,6 +1021,7 @@
         <a href="#candle-maker-kit">Candle Maker Kit</a>
         <a href="#candle-cheat-sheet">Free Cheat Sheet</a>
         <a href="#verticals">Verticals</a>
+        <a href="#contact">Support &amp; Contact</a>
       </nav>
       <a href="https://www.creem.io/payment/prod_3uL0xH2DLSrUYDdO9vOql1" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
         Get Kit &mdash; $24.99
@@ -1281,11 +1428,68 @@
     </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>CRAFT STUDIO TOOLS // OFFLINE MICRO-TOOLS &amp; PRODUCTION BINDERS</span>
-      <span>https://craft-studio-tools.github.io/ &middot; EDITION 01-A</span>
+  <!-- FOOTER & CONTACT -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div>
+            <div class="footer-kicker">01 // Brand &amp; Studio</div>
+            <div class="footer-brand-title">Craft Studio Tools</div>
+            <p class="footer-text">
+              Craft Studio Tools &mdash; Offline Costing Calculators &amp; Printable Production Systems for Makers &amp; Micro-Studios.
+            </p>
+          </div>
+          <div class="footer-specs">
+            <span class="footer-spec-tag">100% Offline HTML5</span>
+            <span class="footer-spec-tag">US Letter 8.5&times;11&Prime;</span>
+            <span class="footer-spec-tag">Edition 01-A</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <div>
+            <div class="footer-kicker sage">02 // Direct Studio Support &amp; Inquiries</div>
+            <div class="support-email-box">
+              <a href="mailto:veterstar1967@gmail.com" class="support-email-link" id="supportEmailLink">veterstar1967@gmail.com</a>
+              <button type="button" class="copy-email-btn" id="copySupportEmail" aria-label="Copy support email address">
+                Copy Email
+              </button>
+            </div>
+            <p class="footer-text" style="margin-top:10px;">
+              Need help accessing your ZIP bundle, launching the offline HTML5 calculator, configuring metric/imperial presets, or scaling PDF binder pages for US Letter / A4? Write directly to studio support.
+            </p>
+          </div>
+          <div class="support-sla" role="status" aria-live="polite" id="supportSlaStatus">
+            Direct response within 24 hours on business days (Mon&ndash;Fri)
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <div>
+            <div class="footer-kicker muted">03 // Licensing, Delivery &amp; Policies</div>
+            <ul class="policy-list">
+              <li>
+                <div class="policy-title">Instant Digital Delivery</div>
+                <div class="policy-desc">ZIP bundle delivered immediately via Creem secure checkout (HTML5 calculator, 10-page PDF binder, and Quick-Start guide).</div>
+              </li>
+              <li class="policy-sage">
+                <div class="policy-title">Commercial Studio License</div>
+                <div class="policy-desc">Unlimited internal studio, workshop, and production batch use with zero recurring SaaS fees.</div>
+              </li>
+              <li>
+                <div class="policy-title">Digital Product Refund Policy</div>
+                <div class="policy-desc">Prompt technical assistance, file replacement, or refund resolution for any corrupted download or technical file issue.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Craft Studio Tools. All rights reserved.</span>
+        <span>https://craft-studio-tools.github.io/ &middot; B2B Engineering-Craft Systems</span>
+      </div>
     </div>
   </footer>
 
@@ -1414,6 +1618,51 @@
       });
 
       updateCalc();
+
+      var copyBtn = $('copySupportEmail');
+      var emailLink = $('supportEmailLink');
+      var copyResetTimer = null;
+
+      function setCopiedState() {
+        if (!copyBtn) return;
+        copyBtn.textContent = 'Copied \u2713';
+        copyBtn.classList.add('copied');
+        if (copyResetTimer) clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(function () {
+          copyBtn.textContent = 'Copy Email';
+          copyBtn.classList.remove('copied');
+        }, 2200);
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          setCopiedState();
+        } catch (err) {
+          /* Ignore clipboard fallback errors */
+        }
+        document.body.removeChild(ta);
+      }
+
+      if (copyBtn && emailLink) {
+        copyBtn.addEventListener('click', function () {
+          var emailText = emailLink.textContent.trim();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(emailText).then(setCopiedState, function () {
+              fallbackCopy(emailText);
+            });
+          } else {
+            fallbackCopy(emailText);
+          }
+        });
+      }
     })();
   </script>
 </body>
